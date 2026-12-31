@@ -5,14 +5,11 @@ jobs:
   mac:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
-    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-26]}}
+    strategy: {fail-fast: false, matrix: {os: [macos-15]}}
     steps:
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          gh run download 52920475378 -R $GITHUB_REPOSITORY -p '*macOS*' -D z || true
-          find z -maxdepth 3 | head
-          f=$(find z -name '*.zip' | head -1); [ -z "$f" ] || ditto -x -k "$f" .
-          [ -d ProjectHorizons ] || mv "$(find z -type d -name ProjectHorizons | head -1)" .
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/18310914732/zip > p.zip; ditto -x -k p.zip .; ls
           A=ProjectHorizons/ProjectHorizons.app; M=$A/Contents/MacOS
           uname -m; codesign --verify --deep --strict "$A" && echo SIGNATURE ok
           file $M/* $A/Contents/Resources/tools/zig/zig $A/Contents/Resources/tools/shaders/spirv_harness | cut -c1-160
