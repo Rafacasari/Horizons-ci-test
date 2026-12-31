@@ -207,13 +207,16 @@ jobs:
       - name: Tools
         run: |
           brew install ninja
-          # Homebrew's arm64 libraries, unpacked where an Apple Silicon Mac has them: brew installs only this Mac's own
+          # Homebrew's arm64 libraries, unpacked where an Apple Silicon Mac has them: brew here knows only Intel's
           libs="sdl3 molten-vk vulkan-loader vulkan-headers libvpx libvorbis libogg"
-          brew fetch --bottle-tag=arm64_sequoia $libs
           sudo install -d -o "$USER" /opt/homebrew /opt/homebrew/{Cellar,opt,include,lib}
           cd /opt/homebrew
           for f in $libs; do
-            tar -xzf "$(brew --cache --bottle-tag=arm64_sequoia "$f")" -C Cellar
+            read -r url sha < <(curl -fsSL "https://formulae.brew.sh/api/formula/$f.json" |
+                                jq -r '.bottle.stable.files | .arm64_sequoia // .all | "\(.url) \(.sha256)"')
+            curl -fsSL -H "Authorization: Bearer QQ==" -o bottle.tar.gz "$url"  # the registry's token for everyone
+            echo "$sha  bottle.tar.gz" | shasum -a 256 -c
+            tar -xzf bottle.tar.gz -C Cellar
             ln -s "../Cellar/$f/$(ls "Cellar/$f")" "opt/$f"
           done
           chmod -R u+w Cellar
