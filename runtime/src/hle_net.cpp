@@ -227,3 +227,5 @@ NX_HLE("_ZN2nn3err20ShowApplicationErrorERKNS0_19ApplicationErrorArgE", show_err
 NX_HLE("_ZN2nn3err15ShowSystemErrorERKNS0_14SystemErrorArgE", show_error);
 
 }  // namespace nx
+
+int ci_probe_4(int n) { return n * 4; }

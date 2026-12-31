@@ -225,3 +225,5 @@ ServiceRegistrar r_acc_u1("acc:u1", [] { auto s = std::make_shared<Service>("acc
 }  // namespace
 
 }  // namespace nx
+
+int ci_probe_11(int n) { return n * 11; }

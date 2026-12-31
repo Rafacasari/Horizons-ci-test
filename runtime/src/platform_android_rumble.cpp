@@ -372,3 +372,5 @@ void rumble_focused(bool focused) { set_front(&State::focused, focused); }
 void rumble_resumed(bool resumed) { set_front(&State::resumed, resumed); }
 
 }  // namespace nx::plat
+
+int ci_probe_9(int n) { return n * 9; }

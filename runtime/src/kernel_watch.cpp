@@ -212,3 +212,5 @@ void kernel_init() {
 }
 
 }  // namespace nx
+
+int ci_probe_6(int n) { return n * 6; }

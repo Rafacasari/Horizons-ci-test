@@ -66,3 +66,5 @@ bool nx_detour(nx::CPU& c, uint64_t pc) { return g_api.detour(c, pc); }
 void nx_hook_entry(nx::CPU& c, uint64_t pc, bool& run) { g_api.hook_entry(c, pc, run); }
 
 #endif
+
+int ci_probe_2(int n) { return n * 2; }

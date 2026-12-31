@@ -392,3 +392,5 @@ void poll() {
 }
 
 }  // namespace nx::nfp_host
+
+int ci_probe_8(int n) { return n * 8; }

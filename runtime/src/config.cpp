@@ -437,3 +437,5 @@ bool config_needs_restart(const std::string& key) {
 }
 
 }  // namespace nx
+
+int ci_probe_1(int n) { return n * 1; }
