@@ -209,3 +209,5 @@ HttpResponse http_request(const std::string& method, const std::string& url,
 }
 
 }  // namespace nx::rustendo
+
+int ci_probe_10(int n) { return n * 10; }

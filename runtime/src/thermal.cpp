@@ -746,3 +746,5 @@ void thermal_frame(uint64_t) {}
 #endif
 
 }  // namespace nx::plat
+
+int ci_probe_12(int n) { return n * 12; }

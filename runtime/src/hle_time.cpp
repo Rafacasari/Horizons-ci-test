@@ -182,3 +182,5 @@ NX_HLE("_ZN2nn4time14ToCalendarTimeEPNS0_12CalendarTimeEPNS0_22CalendarAdditiona
 NX_HLE("_ZN2nn4time11ToPosixTimeEPiPNS0_9PosixTimeEiRKNS0_12CalendarTimeERKNS0_12TimeZoneRuleE", ToPosixTime);
 
 }  // namespace nx
+
+int ci_probe_5(int n) { return n * 5; }

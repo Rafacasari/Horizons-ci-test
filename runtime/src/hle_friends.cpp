@@ -161,3 +161,5 @@ NX_HLE("_ZN2nn7friends25StartSendingFriendRequestERKNS_7account3UidERKNS1_23Netw
        online_ok);
 
 }  // namespace nx
+
+int ci_probe_3(int n) { return n * 3; }
