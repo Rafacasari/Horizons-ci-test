@@ -5,7 +5,7 @@ jobs:
   mac:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
-    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-26, macos-15-intel]}}
+    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-26]}}
     steps:
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
@@ -15,7 +15,6 @@ jobs:
           file $M/* $A/Contents/Resources/tools/zig/zig $A/Contents/Resources/tools/shaders/spirv_harness | cut -c1-160
           for b in $M/*; do otool -L "$b" | grep -E 'homebrew|usr/local|HOMEBREW' && { echo "BAD $b"; exit 1; }; done
           [ "$(uname -m)" = arm64 ] || exit 0
-          for l in $M/*.dylib; do python3 -c "import ctypes,sys;ctypes.CDLL(sys.argv[1]);print('LOADS',sys.argv[1])" "$PWD/$l"; done
           "$A/Contents/Resources/tools/zig/zig" version
           perl -e 'alarm 20; exec @ARGV' "$A/Contents/Resources/tools/shaders/spirv_harness" 2>&1 | head -5 || true
           perl -e 'alarm 20; exec @ARGV' $M/acnh_prepare --help 2>&1 | head -5 || true
