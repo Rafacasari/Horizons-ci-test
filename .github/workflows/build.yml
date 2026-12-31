@@ -175,6 +175,7 @@ jobs:
       - uses: hendrikmuhs/ccache-action@v1.2
         with:
           key: ${{ github.job }}
+          install: binary  # Homebrew has no ccache for Intel Macs: it would compile it
           max-size: 1G
           evict-old-files: job  # keeps what this build used
       - name: Package
@@ -235,6 +236,7 @@ jobs:
       - uses: hendrikmuhs/ccache-action@v1.2
         with:
           key: ${{ github.job }}
+          install: binary  # Homebrew has no ccache for Intel Macs: it would compile it
           max-size: 1G
           evict-old-files: job  # keeps what this build used
       - name: Package
